@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cao Anh Hùng — Martech, Data &amp; AI Systems</title>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        ink: '#111827',
+                        muted: '#6B7280',
+                        borderline: '#E5E7EB',
+                        accent: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #111827;
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient hero glow */
+        .hero-aura {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 820px;
+            max-width: 100vw;
+            height: 420px;
+            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.11) 0%, rgba(14, 165, 233, 0.05) 45%, transparent 72%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Subtle scroll progress bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #2563EB, #0EA5E9);
+            z-index: 60;
+            transition: width 0.08s linear;
+        }
+
+        /* Modern gradient text accent */
+        .text-gradient {
+            background: linear-gradient(135deg, #111827 35%, #2563EB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Spotlight hover glow on Bento cards */
+        .spotlight-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E5E7EB;
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(37, 99, 235, 0.09),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        .spotlight-card:hover {
+            border-color: #93C5FD;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.16);
+        }
+
+        /* Subtle pulsing status indicator */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .status-dot {
+            animation: pulse-dot 2s infinite;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col">
+    <div id="scroll-progress"></div>
+
+    <!-- Sticky Minimalist Header -->
+    <header class="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="font-mono text-sm font-semibold tracking-tight text-ink flex items-center gap-2 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span>caoanhhung</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+                <a href="#analytics" class="hover:text-ink transition-colors" data-i18n="nav.data">Data &amp; BI</a>
+                <a href="#systems" class="hover:text-ink transition-colors" data-i18n="nav.systems">Systems</a>
+                <a href="#collaboration" class="hover:text-ink transition-colors" data-i18n="nav.collab">Collaboration</a>
+                <a href="#about" class="hover:text-ink transition-colors" data-i18n="nav.about">About</a>
+            </nav>
+
+            <!-- Language Toggle (EN first & default) -->
+            <div class="flex items-center bg-surface border border-borderline rounded-lg p-0.5 text-xs font-mono shrink-0">
+                <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-ink text-white transition-colors">EN</button>
+                <button id="lang-vi" onclick="setLanguage('vi')" class="px-2.5 py-1 rounded-md text-muted hover:text-ink transition-colors">VI</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 relative overflow-x-clip">
+        <div class="hero-aura"></div>
+
+        <!-- Hero Section -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-6 pt-12 sm:pt-20 pb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-borderline font-mono text-[11px] sm:text-xs text-muted mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 status-dot"></span>
+                        <span data-i18n="hero.status">Systems &amp; Stillness · Ho Chi Minh City</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl md:text-[50px] font-bold tracking-tight text-gradient leading-[1.1] mb-5">
+                        I don’t just write strategies on slides. I ship the systems that run them.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-muted leading-relaxed mb-7 max-w-xl" data-i18n="hero.sub">
+                        <strong class="text-ink font-medium">Martech &amp; Omnichannel Systems · Power BI &amp; Forecasting · AI Automation</strong> — bridging enterprise customer engagement with 0 → 2-digit e-commerce growth across Sports, Accessories, Dermocosmetics &amp; Pharma.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#systems" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="hero.cta1">
+                            Explore Systems →
+                        </a>
+                        <a href="#collaboration" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-borderline text-ink text-sm font-medium hover:border-blue-300 hover:text-accent transition-colors" data-i18n="hero.cta2">
+                            Work With Me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Live Terminal Widget -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-xl bg-[#0F172A] border border-slate-800 shadow-lg overflow-hidden">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                <span class="ml-2 font-mono text-[11px] text-slate-400">workbench.log</span>
+                            </div>
+                            <button onclick="replayTerminal()" class="font-mono text-[11px] text-slate-400 hover:text-white transition-colors">replay</button>
+                        </div>
+                        <div class="p-4 font-mono text-xs leading-relaxed min-h-[210px] flex flex-col justify-between">
+                            <div id="terminal-output" class="space-y-2 text-slate-300"></div>
+                            <div id="terminal-status" class="pt-3 mt-3 border-t border-slate-800 text-[11px] text-emerald-400 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>initializing...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Pillars Metrics Strip -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-6 pb-14">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-surface/90 backdrop-blur-sm border border-borderline rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-borderline overflow-hidden">
+                <div class="p-5 sm:p-6">
+                    <div class="font-mono text-sm sm:text-base font-semibold text-ink mb-1" data-i18n="metrics.m1Title">4 Core Industries</div>
+                    <div class="text-xs text-muted" data-i18n="metrics.m1">Sports · Accessories · Dermocosmetics · Pharma</div>
+                </div>
+                <div class="p-5 sm:p-6">
+                    <div class="font-mono text-sm sm:text-base font-semibold text-ink mb-1" data-i18n="metrics.m2Title">0 → 2-Digit E-com</div>
+                    <div class="text-xs text-muted" data-i18n="metrics.m2">100% self-operated &amp; scaled from zero</div>
+                </div>
+                <div class="p-5 sm:p-6">
+                    <div class="font-mono text-sm sm:text-base font-semibold text-ink mb-1" data-i18n="metrics.m3Title">Omnichannel Strategy</div>
+                    <div class="text-xs text-muted" data-i18n="metrics.m3">CRM / SFMC · Zalo Mini App · &gt;15k Users</div>
+                </div>
+                <div class="p-5 sm:p-6">
+                    <div class="font-mono text-sm sm:text-base font-semibold text-ink mb-1" data-i18n="metrics.m4Title">Power BI &amp; Forecasting</div>
+                    <div class="text-xs text-muted" data-i18n="metrics.m4">SQL · Python · Predictive Analytics</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data & Power BI Workflow -->
+        <section id="analytics" class="max-w-5xl mx-auto px-5 sm:px-6 pb-16 reveal">
+            <div class="mb-8">
+                <div class="font-mono text-xs uppercase tracking-wider text-accent mb-2" data-i18n="data.eyebrow">Data &amp; Power BI Workflow</div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-2" data-i18n="data.title">How I turn fragmented data into decisions</h2>
+                <p class="text-sm sm:text-base text-muted max-w-2xl" data-i18n="data.sub">No vanity dashboards. Every pipeline is built to answer commercial P&amp;L questions and trigger automated action.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="spotlight-card rounded-2xl p-6">
+                    <div class="font-mono text-xs text-accent mb-3">01 · INGEST &amp; CLEAN</div>
+                    <h3 class="text-base font-semibold text-ink mb-2" data-i18n="data.s1Title">Unified Data Foundation</h3>
+                    <p class="text-sm text-muted leading-relaxed" data-i18n="data.s1Desc">Consolidate Salesforce Marketing Cloud, Zalo Mini App, Shopee/TikTok Shop &amp; spreadsheets into clean schemas using SQL &amp; Python.</p>
+                </div>
+                <div class="spotlight-card rounded-2xl p-6">
+                    <div class="font-mono text-xs text-accent mb-3">02 · DIAGNOSE</div>
+                    <h3 class="text-base font-semibold text-ink mb-2" data-i18n="data.s2Title">Power BI &amp; Funnel Diagnostics</h3>
+                    <p class="text-sm text-muted leading-relaxed" data-i18n="data.s2Desc">Pinpoint which channels drive genuine engagement, which SKUs burn ad budget, and exactly where users drop off.</p>
+                </div>
+                <div class="spotlight-card rounded-2xl p-6">
+                    <div class="font-mono text-xs text-accent mb-3">03 · FORECAST &amp; ACT</div>
+                    <h3 class="text-base font-semibold text-ink mb-2" data-i18n="data.s3Title">Automated Alerts &amp; Triggers</h3>
+                    <p class="text-sm text-muted leading-relaxed" data-i18n="data.s3Desc">Set up forecasting signals, scheduled reports, and CRM triggers so teams act early instead of reacting at month-end.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Systems Bento Grid -->
+        <section id="systems" class="max-w-5xl mx-auto px-5 sm:px-6 pb-16 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-wider text-accent mb-2" data-i18n="sys.eyebrow">Selected Systems &amp; Trade-offs</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="sys.title">Built for production, not slides</h2>
+                </div>
+
+                <!-- Audience Perspective Toggle -->
+                <div class="inline-flex items-center bg-surface border border-borderline rounded-lg p-1 text-xs font-mono self-start sm:self-auto">
+                    <button id="mode-exec" onclick="setViewMode('exec')" class="px-3 py-1.5 rounded-md bg-ink text-white transition-colors" data-i18n="mode.exec">Management View</button>
+                    <button id="mode-builder" onclick="setViewMode('builder')" class="px-3 py-1.5 rounded-md text-muted hover:text-ink transition-colors" data-i18n="mode.builder">Builder / Architecture</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Card 1: Omnichannel Martech Hub (Full Width) -->
+                <article class="md:col-span-2 spotlight-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-accent border border-blue-100">ENTERPRISE MARTECH</span>
+                            <span class="text-muted">omnichannel-martech-hub</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-emerald-600 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">Digital Innovation 2026</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-ink mb-3" data-i18n="c1.title">Omnichannel Customer Engagement &amp; AI Content Hub</h3>
+
+                    <div class="mode-exec-content text-sm sm:text-base text-muted leading-relaxed mb-5" data-i18n="c1.exec">
+                        Automated journeys for <strong class="text-ink font-semibold">&gt;15,000 customers</strong> based on real-time behavior and preferences, enabling <strong class="text-ink font-semibold">100% paperless events</strong> and optimizing enterprise marketing investment inside a strictly regulated industry.
+                    </div>
+                    <div class="mode-builder-content hidden text-sm sm:text-base text-muted leading-relaxed mb-5" data-i18n="c1.builder">
+                        <strong class="text-ink font-medium">Architecture:</strong> Behavior-first Zalo Mini App synced bi-directionally with Salesforce Marketing Cloud (SFMC), paired with an AI Content Hub (Gemini API) and a “Compliance Shield” workflow to keep velocity high without violating regulatory rules.
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+                        <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline">SFMC</span>
+                        <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline">Zalo Mini App</span>
+                        <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline">Gemini AI</span>
+                        <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline">Compliance Shield</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: finsmart-yield -->
+                <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline text-ink">FINTECH · 0 VND INFRA</span>
+                            <button onclick="openModal()" class="text-accent hover:underline">architecture →</button>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-2">finsmart-yield</h3>
+
+                        <div class="mode-exec-content text-sm text-muted leading-relaxed mb-4" data-i18n="c2.exec">
+                            Tracks 27+ Vietnamese savings &amp; yield channels automatically at zero hosting cost — built for clear, bias-free financial comparisons.
+                        </div>
+                        <div class="mode-builder-content hidden text-sm text-muted leading-relaxed mb-4" data-i18n="c2.builder">
+                            <strong class="text-ink font-medium">Trade-off:</strong> Dropped GA4 for privacy-first GoatCounter; capped GitHub Actions cron to 2x/week to optimize Gemini API quota; static JSON on GitHub Pages.
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-borderline font-mono text-xs">
+                        <span class="text-muted">Python · GitHub Actions · Gemini</span>
+                        <a href="https://caoanhhung.github.io/finsmart-yield/" target="_blank" rel="noopener noreferrer" class="text-ink font-medium hover:text-accent transition-colors">Live demo ↗</a>
+                    </div>
+                </article>
+
+                <!-- Card 3: ecom-growth-engine -->
+                <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-canvas border border-borderline text-ink">E-COM · P&amp;L</span>
+                            <span class="text-muted">2015 — Present</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-2">ecom-growth-engine</h3>
+
+                        <div class="mode-exec-content text-sm text-muted leading-relaxed mb-4" data-i18n="c3.exec">
+                            Self-operated e-commerce brands scaled from zero to 2-digit growth — turning raw marketplace exports into SKU-level profit decisions.
+                        </div>
+                        <div class="mode-builder-content hidden text-sm text-muted leading-relaxed mb-4" data-i18n="c3.builder">
+                            <strong class="text-ink font-medium">Trade-off:</strong> Skipped costly SaaS BI tools. Automated CSV ingestion with Python + Power BI funnel models to pinpoint ad-burning SKUs immediately.
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-borderline font-mono text-xs">
+                        <span class="text-muted">SQL · Power BI · Shopee/TikTok</span>
+                        <a href="https://github.com/caoanhhung" target="_blank" rel="noopener noreferrer" class="text-ink font-medium hover:text-accent transition-colors">GitHub ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Collaboration Packaging (3 Columns) -->
+        <section id="collaboration" class="max-w-5xl mx-auto px-5 sm:px-6 pb-16 reveal">
+            <div class="mb-8">
+                <div class="font-mono text-xs uppercase tracking-wider text-accent mb-2" data-i18n="collab.eyebrow">Collaboration Packaging</div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="collab.title">Three clear ways to work together</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- 01 Hiring -->
+                <div class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-xs text-muted mb-3">01 · HIRING &amp; LEADERSHIP</div>
+                        <h3 class="text-lg font-bold text-ink mb-2" data-i18n="col1.title">Head of Martech / Digital Lead</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6" data-i18n="col1.desc">Leading omnichannel CRM, customer engagement, data analytics &amp; AI-powered marketing operations for high-compliance or fast-scaling brands.</p>
+                    </div>
+                    <a href="https://www.linkedin.com/in/caoanhhung/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-surface border border-borderline text-sm font-medium text-ink hover:border-blue-300 hover:text-accent transition-colors" data-i18n="col1.cta">
+                        Connect on LinkedIn ↗
+                    </a>
+                </div>
+
+                <!-- 02 Advisory Sprint -->
+                <div class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-xs text-muted mb-3">02 · ADVISORY SPRINT (30–60 DAYS)</div>
+                        <h3 class="text-lg font-bold text-ink mb-2" data-i18n="col2.title">Data, BI &amp; Automation Sprint</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6" data-i18n="col2.desc">Audit your funnel, build actionable Power BI dashboards, or ship lightweight Python/AI workflows. Flexible after-hours or deliverable-based.</p>
+                    </div>
+                    <a href="mailto:caoanhhungvn@gmail.com?subject=Advisory%20Sprint%20Inquiry" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-ink text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="col2.cta">
+                        Discuss a Problem →
+                    </a>
+                </div>
+
+                <!-- 03 Co-founder (Zalo CTA) -->
+                <div class="spotlight-card rounded-2xl p-6 flex flex-col justify-between border-blue-200/80">
+                    <div>
+                        <div class="font-mono text-xs text-accent mb-3">03 · CO-FOUND / VENTURE</div>
+                        <h3 class="text-lg font-bold text-ink mb-2" data-i18n="col3.title">Co-founder &amp; Venture Building</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6" data-i18n="col3.desc">Open to cross-industry collaborations. Looking for passionate, dedicated, and result-oriented partners to build high-potential projects together.</p>
+                    </div>
+                    <a href="https://zalo.me/84903730372" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-accent text-white text-sm font-medium hover:bg-blue-700 transition-colors" data-i18n="col3.cta">
+                        Chat via Zalo ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Beyond the Terminal -->
+        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-6 pb-20 reveal">
+            <div class="spotlight-card rounded-2xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start md:items-center">
+                    <!-- Left: Narrative -->
+                    <div class="md:col-span-7">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span data-i18n="about.eyebrow">Beyond the Terminal</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed" data-i18n="about.text">
+                            5:00 AM gym discipline, an unsweetened hot latte, writing mindfulness reflections at <a href="https://caoanhhunghealing.substack.com/" target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-accent/40 hover:decoration-accent hover:text-accent transition-colors">Cao Anh Hùng Healing (Substack)</a>, and evenings with family and two cats.
+                        </p>
+                    </div>
+
+                    <!-- Right: Credentials stacked cleanly -->
+                    <div class="md:col-span-5 md:border-l border-t md:border-t-0 border-borderline pt-5 md:pt-0 md:pl-8 space-y-3">
+                        <div title="Master in Marketing & Sales (French-Vietnamese Center for Management Education)" class="flex items-start gap-3 p-3 rounded-xl bg-canvas/80 border border-borderline hover:border-blue-200 transition-colors cursor-help">
+                            <span class="font-mono text-[10px] font-semibold text-accent bg-blue-50 border border-blue-100 px-2 py-1 rounded-md shrink-0 mt-0.5">DEG</span>
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-ink leading-snug" data-i18n="about.deg1">Master in Marketing &amp; Sales (CFVG)</div>
+                                <div class="font-mono text-[11px] text-muted mt-0.5">French-Vietnamese Center</div>
+                            </div>
+                        </div>
+                        <div title="Certified Data Analysis Program: SQL, Power BI, Python & Forecasting" class="flex items-start gap-3 p-3 rounded-xl bg-canvas/80 border border-borderline hover:border-blue-200 transition-colors cursor-help">
+                            <span class="font-mono text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-md shrink-0 mt-0.5">CERT</span>
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-ink leading-snug" data-i18n="about.deg2">Data Analysis Cert (SQL · Power BI · Python)</div>
+                                <div class="font-mono text-[11px] text-muted mt-0.5">Analytics &amp; Forecasting</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderline bg-surface/80 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+            <div>© 2026 Cao Anh Hùng · Systems &amp; Stillness</div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="copyEmail()" class="hover:text-ink transition-colors" id="copy-email-btn">caoanhhungvn@gmail.com</button>
+                <a href="https://www.linkedin.com/in/caoanhhung/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="https://github.com/caoanhhung" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://caoanhhunghealing.substack.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Substack</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-ink text-white font-mono text-xs shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+        Email copied to clipboard!
+    </div>
+
+    <!-- Architecture Modal (finsmart-yield) -->
+    <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-surface border border-borderline rounded-2xl max-w-lg w-full p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="font-mono text-xs text-accent">ARCHITECTURE · finsmart-yield</div>
+                <button onclick="closeModal()" class="text-muted hover:text-ink font-mono text-sm px-2 py-1">✕</button>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-4">0 VND Static Data Pipeline</h3>
+            <div class="space-y-3 text-xs sm:text-sm text-muted">
+                <div class="p-3 rounded-lg bg-canvas border border-borderline">
+                    <div class="font-semibold text-ink mb-1" data-i18n="modal.pTitle">1. Quota &amp; API cost optimization</div>
+                    <p data-i18n="modal.pDesc">GitHub Actions runs 2x/week to extract &amp; normalize 27 yield sources via Gemini API without exhausting free-tier quotas.</p>
+                </div>
+                <div class="p-3 rounded-lg bg-canvas border border-borderline">
+                    <div class="font-semibold text-ink mb-1" data-i18n="modal.p2Title">2. Static JSON &amp; Privacy-first analytics</div>
+                    <p data-i18n="modal.p2Desc">Committed directly as static JSON to GitHub Pages for zero server cost. Replaced GA4 with GoatCounter for clean, privacy-respecting tracking.</p>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <a href="https://caoanhhung.github.io/finsmart-yield/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium hover:bg-neutral-800">Open Live Demo ↗</a>
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-borderline text-xs font-medium text-ink hover:bg-canvas">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const i18n = {
+            en: {
+                "nav.data": "Data & BI",
+                "nav.systems": "Systems",
+                "nav.collab": "Collaboration",
+                "nav.about": "About",
+                "hero.status": "Systems & Stillness · Ho Chi Minh City",
+                "hero.sub": "<strong class=\"text-ink font-medium\">Martech &amp; Omnichannel Systems · Power BI &amp; Forecasting · AI Automation</strong> — bridging enterprise customer engagement with 0 → 2-digit e-commerce growth across Sports, Accessories, Dermocosmetics &amp; Pharma.",
+                "hero.cta1": "Explore Systems →",
+                "hero.cta2": "Work With Me",
+                "metrics.m1Title": "4 Core Industries",
+                "metrics.m1": "Sports · Accessories · Dermocosmetics · Pharma",
+                "metrics.m2Title": "0 → 2-Digit E-com",
+                "metrics.m2": "100% self-operated & scaled from zero",
+                "metrics.m3Title": "Omnichannel Strategy",
+                "metrics.m3": "CRM / SFMC · Zalo Mini App · >15k Users",
+                "metrics.m4Title": "Power BI & Forecasting",
+                "metrics.m4": "SQL · Python · Predictive Analytics",
+                "data.eyebrow": "Data & Power BI Workflow",
+                "data.title": "How I turn fragmented data into decisions",
+                "data.sub": "No vanity dashboards. Every pipeline is built to answer commercial P&L questions and trigger automated action.",
+                "data.s1Title": "Unified Data Foundation",
+                "data.s1Desc": "Consolidate Salesforce Marketing Cloud, Zalo Mini App, Shopee/TikTok Shop & spreadsheets into clean schemas using SQL & Python.",
+                "data.s2Title": "Power BI & Funnel Diagnostics",
+                "data.s2Desc": "Pinpoint which channels drive genuine engagement, which SKUs burn ad budget, and exactly where users drop off.",
+                "data.s3Title": "Automated Alerts & Triggers",
+                "data.s3Desc": "Set up forecasting signals, scheduled reports, and CRM triggers so teams act early instead of reacting at month-end.",
+                "sys.eyebrow": "Selected Systems & Trade-offs",
+                "sys.title": "Built for production, not slides",
+                "mode.exec": "Management View",
+                "mode.builder": "Builder / Architecture",
+                "c1.title": "Omnichannel Customer Engagement & AI Content Hub",
+                "c1.exec": "Automated journeys for <strong class=\"text-ink font-semibold\">&gt;15,000 customers</strong> based on real-time behavior and preferences, enabling <strong class=\"text-ink font-semibold\">100% paperless events</strong> and optimizing enterprise marketing investment inside a strictly regulated industry.",
+                "c1.builder": "<strong class=\"text-ink font-medium\">Architecture:</strong> Behavior-first Zalo Mini App synced bi-directionally with Salesforce Marketing Cloud (SFMC), paired with an AI Content Hub (Gemini API) and a “Compliance Shield” workflow to keep velocity high without violating regulatory rules.",
+                "c2.exec": "Tracks 27+ Vietnamese savings & yield channels automatically at zero hosting cost — built for clear, bias-free financial comparisons.",
+                "c2.builder": "<strong class=\"text-ink font-medium\">Trade-off:</strong> Dropped GA4 for privacy-first GoatCounter; capped GitHub Actions cron to 2x/week to optimize Gemini API quota; static JSON on GitHub Pages.",
+                "c3.exec": "Self-operated e-commerce brands scaled from zero to 2-digit growth — turning raw marketplace exports into SKU-level profit decisions.",
+                "c3.builder": "<strong class=\"text-ink font-medium\">Trade-off:</strong> Skipped costly SaaS BI tools. Automated CSV ingestion with Python + Power BI funnel models to pinpoint ad-burning SKUs immediately.",
+                "collab.eyebrow": "Collaboration Packaging",
+                "collab.title": "Three clear ways to work together",
+                "col1.title": "Head of Martech / Digital Lead",
+                "col1.desc": "Leading omnichannel CRM, customer engagement, data analytics & AI-powered marketing operations for high-compliance or fast-scaling brands.",
+                "col1.cta": "Connect on LinkedIn ↗",
+                "col2.title": "Data, BI & Automation Sprint",
+                "col2.desc": "Audit your funnel, build actionable Power BI dashboards, or ship lightweight Python/AI workflows. Flexible after-hours or deliverable-based.",
+                "col2.cta": "Discuss a Problem →",
+                "col3.title": "Co-founder & Venture Building",
+                "col3.desc": "Open to cross-industry collaborations. Looking for passionate, dedicated, and result-oriented partners to build high-potential projects together.",
+                "col3.cta": "Chat via Zalo ↗",
+                "about.eyebrow": "Beyond the Terminal",
+                "about.text": "5:00 AM gym discipline, an unsweetened hot latte, writing mindfulness reflections at <a href=\"https://caoanhhunghealing.substack.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold underline decoration-accent/40 hover:decoration-accent hover:text-accent transition-colors\">Cao Anh Hùng Healing (Substack)</a>, and evenings with family and two cats.",
+                "about.deg1": "Master in Marketing & Sales (CFVG)",
+                "about.deg2": "Data Analysis Cert (SQL · Power BI · Python)",
+                "modal.pTitle": "1. Quota & API cost optimization",
+                "modal.pDesc": "GitHub Actions runs 2x/week to extract & normalize 27 yield sources via Gemini API without exhausting free-tier quotas.",
+                "modal.p2Title": "2. Static JSON & Privacy-first analytics",
+                "modal.p2Desc": "Committed directly as static JSON to GitHub Pages for zero server cost. Replaced GA4 with GoatCounter for clean, privacy-respecting tracking."
+            },
+            vi: {
+                "nav.data": "Dữ liệu & BI",
+                "nav.systems": "Hệ thống",
+                "nav.collab": "Hợp tác",
+                "nav.about": "Cá nhân",
+                "hero.status": "Systems & Stillness · TP. Hồ Chí Minh",
+                "hero.sub": "<strong class=\"text-ink font-medium\">Martech &amp; Omnichannel Systems · Power BI &amp; Dự báo · AI Automation</strong> — kết nối chiến lược tương tác khách hàng doanh nghiệp với kinh nghiệm tự vận hành e-commerce 0 → tăng trưởng 2 chữ số (Thể thao · Phụ kiện · Dược mỹ phẩm · Dược phẩm).",
+                "hero.cta1": "Xem hệ thống →",
+                "hero.cta2": "Hợp tác cùng tôi",
+                "metrics.m1Title": "4 Ngành trọng điểm",
+                "metrics.m1": "Thể thao · Phụ kiện · Dược mỹ phẩm · Dược phẩm",
+                "metrics.m2Title": "E-com 0 → 2 chữ số",
+                "metrics.m2": "100% tự vận hành & phát triển từ số 0",
+                "metrics.m3Title": "Omnichannel Strategy",
+                "metrics.m3": "CRM / SFMC · Zalo Mini App · >15k khách hàng",
+                "metrics.m4Title": "Power BI & Forecasting",
+                "metrics.m4": "SQL · Python · Phân tích dự báo",
+                "data.eyebrow": "Quy trình Dữ liệu & Power BI",
+                "data.title": "Cách tôi biến dữ liệu rời rạc thành quyết định",
+                "data.sub": "Không làm báo cáo cho đẹp mắt. Mọi luồng dữ liệu đều trả lời câu hỏi P&L và kích hoạt hành động tự động.",
+                "data.s1Title": "Hợp nhất dữ liệu",
+                "data.s1Desc": "Gom dữ liệu từ Salesforce Marketing Cloud, Zalo Mini App, Shopee/TikTok Shop & file rời rạc về một chuẩn sạch bằng SQL & Python.",
+                "data.s2Title": "Power BI & Chẩn đoán phễu",
+                "data.s2Desc": "Chỉ rõ kênh nào tạo tương tác thật, SKU nào đang đốt tiền ads và khách hàng rơi ở đúng bước nào.",
+                "data.s3Title": "Dự báo & Hành động sớm",
+                "data.s3Desc": "Thiết lập cảnh báo, báo cáo định kỳ và trigger CRM để đội ngũ hành động sớm thay vì cuối tháng mới nhìn lại.",
+                "sys.eyebrow": "Hệ thống tiêu biểu & Trade-offs",
+                "sys.title": "Xây để chạy thật, không nằm trên slide",
+                "mode.exec": "Góc nhìn Quản trị",
+                "mode.builder": "Góc nhìn Kiến trúc",
+                "c1.title": "Omnichannel Customer Engagement & AI Content Hub",
+                "c1.exec": "Tự động hóa quy trình cho <strong class=\"text-ink font-semibold\">&gt;15,000 khách hàng</strong> dựa trên hành vi và sở thích, vận hành <strong class=\"text-ink font-semibold\">100% sự kiện paperless</strong> giúp doanh nghiệp tối ưu đầu tư trong ngành có quy định nghiêm ngặt.",
+                "c1.builder": "<strong class=\"text-ink font-medium\">Kiến trúc:</strong> Zalo Mini App đồng bộ hai chiều với Salesforce Marketing Cloud (SFMC), kết hợp AI Content Hub (Gemini API) và lớp “Compliance Shield” giữ tốc độ triển khai nhưng vẫn chuẩn quy định.",
+                "c2.exec": "Theo dõi tự động 27+ kênh lãi suất tại Việt Nam với chi phí hạ tầng 0đ — hỗ trợ so sánh tài chính khách quan, rõ ràng.",
+                "c2.builder": "<strong class=\"text-ink font-medium\">Trade-off:</strong> Bỏ GA4 chuyển sang GoatCounter để tôn trọng quyền riêng tư; giới hạn cron GitHub Actions 2 lần/tuần để tối ưu quota Gemini API.",
+                "c3.exec": "Các gian hàng e-commerce tự vận hành từ 0 lên tăng trưởng 2 chữ số — biến file báo cáo thô thành quyết định lợi nhuận cấp SKU.",
+                "c3.builder": "<strong class=\"text-ink font-medium\">Trade-off:</strong> Không mua SaaS BI đắt đỏ. Tự động hóa đọc CSV bằng Python + mô hình phễu Power BI để phát hiện ngay mã đang đốt ads.",
+                "collab.eyebrow": "Phạm vi hợp tác rõ ràng",
+                "collab.title": "Ba hình thức làm việc cùng nhau",
+                "col1.title": "Head of Martech / Digital Lead",
+                "col1.desc": "Dẫn dắt chiến lược CRM đa kênh, tương tác khách hàng, phân tích dữ liệu & tự động hóa AI cho doanh nghiệp cần tăng trưởng bền vững.",
+                "col1.cta": "Kết nối LinkedIn ↗",
+                "col2.title": "Advisory Sprint (Dữ liệu & AI)",
+                "col2.desc": "Rà soát phễu, dựng dashboard Power BI hoặc luồng Python/AI thực dụng. Linh hoạt ngoài giờ hoặc theo mốc deliverable.",
+                "col2.cta": "Trao đổi bài toán →",
+                "col3.title": "Đồng sáng lập & Venture Building",
+                "col3.desc": "Chào đón tất cả sự hợp tác đa ngành nghề. Tìm người tâm huyết, đam mê và result-oriented để cùng xây dựng dự án tiềm năng.",
+                "col3.cta": "Nhắn qua Zalo ↗",
+                "about.eyebrow": "Ngoài cửa sổ Terminal",
+                "about.text": "05:00 sáng kỷ luật ở phòng gym, một ly latte nóng không đường, viết những suy ngẫm về sự tĩnh tại tại <a href=\"https://caoanhhunghealing.substack.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold underline decoration-accent/40 hover:decoration-accent hover:text-accent transition-colors\">Cao Anh Hùng Healing (Substack)</a>, và dành buổi tối cho gia đình cùng hai chú mèo.",
+                "about.deg1": "Thạc sĩ Marketing & Sales (CFVG)",
+                "about.deg2": "Phân tích Dữ liệu (SQL · Power BI · Python)",
+                "modal.pTitle": "1. Tối ưu quota & chi phí API",
+                "modal.pDesc": "GitHub Actions chạy 2 lần/tuần để thu thập & chuẩn hóa 27 nguồn lãi suất qua Gemini API mà không chạm trần free-tier.",
+                "modal.p2Title": "2. Static JSON & Quyền riêng tư",
+                "modal.p2Desc": "Lưu trực tiếp dạng JSON tĩnh trên GitHub Pages (chi phí 0đ). Dùng GoatCounter thay GA4 để bảo vệ quyền riêng tư người xem."
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+            const enBtn = document.getElementById('lang-en');
+            const viBtn = document.getElementById('lang-vi');
+            if (lang === 'en') {
+                enBtn.className = 'px-2.5 py-1 rounded-md bg-ink text-white transition-colors';
+                viBtn.className = 'px-2.5 py-1 rounded-md text-muted hover:text-ink transition-colors';
+            } else {
+                viBtn.className = 'px-2.5 py-1 rounded-md bg-ink text-white transition-colors';
+                enBtn.className = 'px-2.5 py-1 rounded-md text-muted hover:text-ink transition-colors';
+            }
+        }
+
+        function setViewMode(mode) {
+            const execBtn = document.getElementById('mode-exec');
+            const builderBtn = document.getElementById('mode-builder');
+            document.querySelectorAll('.mode-exec-content').forEach(el => el.classList.toggle('hidden', mode !== 'exec'));
+            document.querySelectorAll('.mode-builder-content').forEach(el => el.classList.toggle('hidden', mode !== 'builder'));
+
+            if (mode === 'exec') {
+                execBtn.className = 'px-3 py-1.5 rounded-md bg-ink text-white transition-colors';
+                builderBtn.className = 'px-3 py-1.5 rounded-md text-muted hover:text-ink transition-colors';
+            } else {
+                builderBtn.className = 'px-3 py-1.5 rounded-md bg-ink text-white transition-colors';
+                execBtn.className = 'px-3 py-1.5 rounded-md text-muted hover:text-ink transition-colors';
+            }
+        }
+
+        const terminalLines = [
+            { tag: '[martech]', text: 'SFMC ↔ Zalo Mini App sync active (>15k users)', color: 'text-sky-400' },
+            { tag: '[events]', text: '100% paperless QR check-in shield verified', color: 'text-emerald-400' },
+            { tag: '[bi/sql]', text: 'Power BI SKU funnel & forecasting ready', color: 'text-indigo-400' },
+            { tag: '[yield]', text: 'finsmart-yield cron OK · 27 channels · 0đ infra', color: 'text-amber-400' },
+            { tag: '[ecom]', text: '0 → 2-digit growth pipeline online', color: 'text-emerald-400' }
+        ];
+
+        let terminalTimer = null;
+        function replayTerminal() {
+            const out = document.getElementById('terminal-output');
+            const status = document.getElementById('terminal-status');
+            if (!out || !status) return;
+            if (terminalTimer) clearInterval(terminalTimer);
+            out.innerHTML = '';
+            status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>running checks...</span>';
+
+            let idx = 0;
+            terminalTimer = setInterval(() => {
+                if (idx >= terminalLines.length) {
+                    clearInterval(terminalTimer);
+                    status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>all systems operational</span>';
+                    return;
+                }
+                const line = terminalLines[idx];
+                const div = document.createElement('div');
+                div.className = 'flex gap-2';
+                div.innerHTML = `<span class="${line.color} shrink-0">${line.tag}</span><span>${line.text}</span>`;
+                out.appendChild(div);
+                idx++;
+            }, 340);
+        }
+
+        function openModal() {
+            const modal = document.getElementById('arch-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('arch-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyEmail() {
+            const email = 'caoanhhungvn@gmail.com';
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2000);
+        }
+
+        // Spotlight mouse tracking
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Scroll reveal observer
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scroll-progress');
+            if (!bar) return;
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+            bar.style.width = `${pct}%`;
+        });
+
+        window.addEventListener('load', () => {
+            setLanguage('en');
+            replayTerminal();
+        });
+    </script>
+</body>
+</html>
