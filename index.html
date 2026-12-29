@@ -84,7 +84,7 @@
           finsmart-yield · 27 channels tracked · Mon &amp; Thu GitHub Actions sync
         </span>
       </div>
-      <a href="https://caoanhhung.github.io/finsmart-yield/" target="_blank" rel="noopener" class="shrink-0 text-blue-400 hover:text-blue-300 transition">
+      <a href="https://yield.caoanhhung.com/" target="_blank" rel="noopener" class="shrink-0 text-blue-400 hover:text-blue-300 transition">
         yield.app ↗
       </a>
     </div>
@@ -618,7 +618,7 @@
     // 4. Live Ticker: fetch real rates.json from finsmart-yield
     async function loadLiveYieldTicker() {
       try {
-        const res = await fetch('https://caoanhhung.github.io/finsmart-yield/rates.json');
+        const res = await fetch('https://yield.caoanhhung.com/rates.json');
         if (!res.ok) return;
         const data = await res.json();
         const count = Array.isArray(data) ? data.length : (data.channels ? data.channels.length : 27);
@@ -648,7 +648,7 @@
         arch: "GitHub Actions cron (Mon & Thu 08:00 VN) → Python + Gemini API grounding → updates rates.json → static GitHub Pages UI with GoatCounter analytics.",
         impact: ["27 yield channels tracked automatically", "0đ server/hosting infrastructure cost", "Zero personal data collection"],
         stack: ["Python", "Gemini API", "GitHub Actions", "GitHub Pages", "GoatCounter"],
-        link: "https://caoanhhung.github.io/finsmart-yield/"
+        link: "https://yield.caoanhhung.com/"
       },
       ecom: {
         badge: "E-commerce AI Engine",
