@@ -351,7 +351,7 @@
             <h3 class="text-lg font-bold mt-2" data-i18n="c1_t">Martech &amp; BI Sprint</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="c1_d">Audit your CRM, Zalo Mini App, or Power BI reporting stack and deliver an actionable 2-week architecture roadmap.</p>
           </div>
-          <a href="mailto:caoanhhungvn@gmail.com?subject=Advisory%20Sprint%20Inquiry" class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 text-sm font-medium transition" data-i18n="c1_cta">
+          <a href="mailto:hi@caoanhhung.com?subject=Advisory%20Sprint%20Inquiry" class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 text-sm font-medium transition" data-i18n="c1_cta">
             Email Inquiry →
           </a>
         </div>
@@ -362,7 +362,7 @@
             <h3 class="text-lg font-bold mt-2" data-i18n="c2_t">Automation &amp; AI Pipelines</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="c2_d">Design custom dashboards, internal tools, and scheduled AI pipelines that cut repetitive manual ops.</p>
           </div>
-          <a href="mailto:caoanhhungvn@gmail.com?subject=Automation%20Project" class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 text-sm font-medium transition" data-i18n="c2_cta">
+          <a href="mailto:hi@caoanhhung.com?subject=Automation%20Project" class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 text-sm font-medium transition" data-i18n="c2_cta">
             Discuss Scope →
           </a>
         </div>
@@ -393,7 +393,7 @@
             </p>
             <div class="mt-5 flex flex-wrap gap-3 text-xs font-mono">
               <a href="https://caoanhhunghealing.substack.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">Substack ↗</a>
-              <a href="mailto:caoanhhungvn@gmail.com" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">caoanhhungvn@gmail.com</a>
+              <a href="mailto:hi@caoanhhung.com" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">hi@caoanhhung.com</a>
             </div>
           </div>
 
@@ -465,7 +465,7 @@
           <span>Contact via Zalo (84903730372)</span><span class="text-[10px] font-mono text-blue-500">External</span>
         </button>
         <button onclick="runCmd('email')" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
-          <span>Copy Email (caoanhhungvn@gmail.com)</span><span class="text-[10px] font-mono text-slate-400">Copy</span>
+          <span>Copy Email (hi@caoanhhung.com)</span><span class="text-[10px] font-mono text-slate-400">Copy</span>
         </button>
       </div>
     </div>
@@ -714,7 +714,7 @@
       const replies = {
         sfmc: `<p><span class="text-cyan-400">&gt; query:</span> SFMC &amp; Zalo Mini App?</p><p class="text-slate-300">Managed end-to-end omnichannel journeys (&gt;15k users), integrating SFMC data extensions, Zalo OA/Mini App triggers, and 100% paperless event check-in.</p>`,
         ecom: `<p><span class="text-emerald-400">&gt; query:</span> E-commerce Ads optimization?</p><p class="text-slate-300">I ingest Shopee reports into Supabase + Streamlit to classify SKUs into STAR / LOW_CONVERSION / LOW_TRAFFIC before shifting ad budgets.</p>`,
-        avail: `<p><span class="text-amber-300">&gt; query:</span> Advisory Sprint availability?</p><p class="text-slate-300">Open for 2-week Martech/BI audits or co-founder chats via Zalo <span class="text-cyan-400">84903730372</span> or <span class="text-cyan-400">caoanhhungvn@gmail.com</span>.</p>`
+        avail: `<p><span class="text-amber-300">&gt; query:</span> Advisory Sprint availability?</p><p class="text-slate-300">Open for 2-week Martech/BI audits or co-founder chats via Zalo <span class="text-cyan-400">84903730372</span> or <span class="text-cyan-400">hi@caoanhhung.com</span>.</p>`
       };
       body.innerHTML = replies[topic] + `<p class="pt-2 text-emerald-400 flex items-center gap-1.5"><span>●</span> <span>ready for next command</span></p>`;
     }
@@ -775,8 +775,8 @@
       }
       if (action === 'email') {
         trackEvent('click-email', 'Copy Email (CmdK)');
-        navigator.clipboard.writeText('caoanhhungvn@gmail.com');
-        showToast('Copied: caoanhhungvn@gmail.com');
+        navigator.clipboard.writeText('hi@caoanhhung.com');
+        showToast('Copied: hi@caoanhhung.com');
       }
     }
 
@@ -784,7 +784,7 @@
     document.querySelectorAll('a[href*="zalo.me/84903730372"]').forEach(a => {
       a.addEventListener('click', () => trackEvent('click-zalo', 'Click Zalo CTA'));
     });
-    document.querySelectorAll('a[href^="mailto:caoanhhungvn@gmail.com"]').forEach(a => {
+    document.querySelectorAll('a[href^="mailto:hi@caoanhhung.com"]').forEach(a => {
       a.addEventListener('click', () => trackEvent('click-email', 'Click Email CTA'));
     });
 
