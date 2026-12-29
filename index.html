@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head><script data-goatcounter="https://caoanhhung.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cao Anh Hùng — Martech, Data & AI Systems</title>
@@ -63,6 +62,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script data-goatcounter="https://caoanhhung.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B0C10] dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
 
@@ -474,6 +475,13 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 text-xs font-mono shadow-lg"></div>
 
   <script>
+    // 0. GoatCounter custom event helper (safe if blocked)
+    function trackEvent(path, title) {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: path, title: title, event: true });
+      }
+    }
+
     // 1. i18n dictionary (EN default)
     const i18n = {
       en: {
@@ -596,6 +604,7 @@
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      trackEvent('toggle-theme', isDark ? 'Theme: Dark' : 'Theme: Light');
     }
 
     // 3. Scroll Progress Bar
@@ -655,6 +664,7 @@
     function openProjectDrawer(key) {
       const p = projectsData[key];
       if (!p) return;
+      trackEvent('drawer-' + key, 'Open Drawer: ' + key);
       document.getElementById('drawer-badge').textContent = p.badge;
       document.getElementById('drawer-content').innerHTML = `
         <div>
@@ -682,7 +692,7 @@
             ${p.stack.map(s => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">${s}</span>`).join('')}
           </div>
         </div>
-        ${p.link ? `<div class="pt-2"><a href="${p.link}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Launch Live App ↗</a></div>` : ''}
+        ${p.link ? `<div class="pt-2"><a href="${p.link}" target="_blank" rel="noopener" onclick="trackEvent('launch-yield', 'Launch finsmart-yield')" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Launch Live App ↗</a></div>` : ''}
       `;
       const drawer = document.getElementById('project-drawer');
       const panel = document.getElementById('project-drawer-panel');
@@ -699,6 +709,7 @@
 
     // 6. Interactive Terminal: Ask My Workbench
     function askWorkbench(topic) {
+      trackEvent('ask-' + topic, 'Ask Workbench: ' + topic);
       const body = document.getElementById('terminal-body');
       const replies = {
         sfmc: `<p><span class="text-cyan-400">&gt; query:</span> SFMC &amp; Zalo Mini App?</p><p class="text-slate-300">Managed end-to-end omnichannel journeys (&gt;15k users), integrating SFMC data extensions, Zalo OA/Mini App triggers, and 100% paperless event check-in.</p>`,
@@ -709,6 +720,7 @@
     }
 
     function replayTerminal() {
+      trackEvent('replay-terminal', 'Replay workbench.log');
       const body = document.getElementById('terminal-body');
       body.innerHTML = `
         <p><span class="text-cyan-400">[martech]</span> SFMC ↔ Zalo Mini App sync active (<span class="text-white font-semibold">&gt;15k users</span>)</p>
@@ -722,6 +734,7 @@
 
     // 7. Command Palette (⌘K / Ctrl+K)
     function openCmdPalette() {
+      trackEvent('cmd-palette', 'Open Command Palette');
       const cp = document.getElementById('cmd-palette');
       cp.classList.remove('hidden');
       cp.classList.add('flex');
@@ -751,13 +764,29 @@
       closeCmdPalette();
       if (action === 'martech' || action === 'yield' || action === 'ecom') openProjectDrawer(action);
       if (action === 'theme') toggleTheme();
-      if (action === 'lang') setLanguage(currentLang === 'en' ? 'vi' : 'en');
-      if (action === 'zalo') window.open('https://zalo.me/84903730372', '_blank');
+      if (action === 'lang') {
+        const next = currentLang === 'en' ? 'vi' : 'en';
+        setLanguage(next);
+        trackEvent('switch-lang-' + next, 'Switch Language: ' + next);
+      }
+      if (action === 'zalo') {
+        trackEvent('click-zalo', 'Click Zalo CTA (CmdK)');
+        window.open('https://zalo.me/84903730372', '_blank');
+      }
       if (action === 'email') {
+        trackEvent('click-email', 'Copy Email (CmdK)');
         navigator.clipboard.writeText('caoanhhungvn@gmail.com');
         showToast('Copied: caoanhhungvn@gmail.com');
       }
     }
+
+    // Bind direct Zalo & Email links in DOM so external clicks are tracked too
+    document.querySelectorAll('a[href*="zalo.me/84903730372"]').forEach(a => {
+      a.addEventListener('click', () => trackEvent('click-zalo', 'Click Zalo CTA'));
+    });
+    document.querySelectorAll('a[href^="mailto:caoanhhungvn@gmail.com"]').forEach(a => {
+      a.addEventListener('click', () => trackEvent('click-email', 'Click Email CTA'));
+    });
 
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
