@@ -3,8 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cao Anh Hùng — Martech, Data & AI Systems</title>
-  <meta name="description" content="Martech & Omnichannel Systems · Power BI & Forecasting · AI Automation. Building live digital systems across Pharma, Dermocosmetics, and E-commerce." />
+  <title>Cao Anh Hùng — Martech, Data &amp; AI Systems</title>
+  <meta name="description" content="Martech &amp; Omnichannel Systems · Power BI &amp; Forecasting · AI Automation. Building live digital systems across Pharma, Dermocosmetics, and E-commerce." />
+  <meta name="author" content="Cao Anh Hùng" />
+  <link rel="canonical" href="https://caoanhhung.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="caoanhhung.com" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://caoanhhung.com/" />
+  <meta property="og:title" content="Cao Anh Hùng — Martech, Data &amp; AI Systems" />
+  <meta property="og:description" content="Martech &amp; Omnichannel Systems · Power BI &amp; Forecasting · AI Automation. Building live digital systems across Pharma, Dermocosmetics, and E-commerce." />
+  <meta property="og:image" content="https://caoanhhung.com/og-cover.png" />
+  <meta property="og:image:secure_url" content="https://caoanhhung.com/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cao Anh Hùng — Martech, Data &amp; AI Systems workbench preview" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://caoanhhung.com/" />
+  <meta name="twitter:title" content="Cao Anh Hùng — Martech, Data &amp; AI Systems" />
+  <meta name="twitter:description" content="Martech &amp; Omnichannel Systems · Power BI &amp; Forecasting · AI Automation." />
+  <meta name="twitter:image" content="https://caoanhhung.com/og-cover.png" />
+  <meta name="twitter:image:alt" content="Cao Anh Hùng — Martech, Data &amp; AI Systems workbench preview" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Anh Hung Cao",
+      "url": "https://caoanhhung.com/",
+      "email": "mailto:hi@caoanhhung.com",
+      "jobTitle": "Digital Marketing Manager",
+      "sameAs": [
+        "https://www.linkedin.com/in/caoanhhung",
+        "https://yield.caoanhhung.com"
+      ]
+    }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -392,6 +433,7 @@
               Outside of pipelines and dashboards, I train at 5:00 AM, brew unsweetened phin coffee, and write reflective essays on mindfulness and personal clarity at <span class="font-medium text-slate-900 dark:text-white">Cao Anh Hùng Healing</span>.
             </p>
             <div class="mt-5 flex flex-wrap gap-3 text-xs font-mono">
+              <a href="https://www.linkedin.com/in/caoanhhung" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">LinkedIn ↗</a>
               <a href="https://caoanhhunghealing.substack.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">Substack ↗</a>
               <a href="mailto:hi@caoanhhung.com" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition">hi@caoanhhung.com</a>
             </div>
@@ -421,7 +463,14 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 text-center text-xs font-mono text-slate-500 dark:text-slate-400">
-    © 2026 caoanhhung.com · Built as a live digital workbench.
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 caoanhhung.com · Built as a live digital workbench.</span>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/caoanhhung" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">LinkedIn ↗</a>
+        <a href="https://yield.caoanhhung.com/" target="_blank" rel="noopener" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">yield.caoanhhung.com ↗</a>
+        <a href="mailto:hi@caoanhhung.com" class="hover:text-slate-900 dark:hover:text-white transition">hi@caoanhhung.com</a>
+      </div>
+    </div>
   </footer>
 
   <!-- SLIDE-OVER PROJECT DRAWER -->
@@ -454,6 +503,9 @@
         </button>
         <button onclick="runCmd('ecom')" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
           <span>Open ecom-growth-engine</span><span class="text-[10px] font-mono text-slate-400">Drawer</span>
+        </button>
+        <button onclick="runCmd('linkedin')" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
+          <span>Open LinkedIn Profile</span><span class="text-[10px] font-mono text-blue-500">External</span>
         </button>
         <button onclick="runCmd('theme')" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
           <span>Toggle Dark / Light Mode</span><span class="text-[10px] font-mono text-slate-400">Theme</span>
@@ -763,6 +815,10 @@
     function runCmd(action) {
       closeCmdPalette();
       if (action === 'martech' || action === 'yield' || action === 'ecom') openProjectDrawer(action);
+      if (action === 'linkedin') {
+        trackEvent('click-linkedin', 'Open LinkedIn (CmdK)');
+        window.open('https://www.linkedin.com/in/caoanhhung', '_blank', 'noopener,noreferrer');
+      }
       if (action === 'theme') toggleTheme();
       if (action === 'lang') {
         const next = currentLang === 'en' ? 'vi' : 'en';
@@ -780,12 +836,15 @@
       }
     }
 
-    // Bind direct Zalo & Email links in DOM so external clicks are tracked too
+    // Bind direct Zalo, Email & LinkedIn links in DOM so external clicks are tracked too
     document.querySelectorAll('a[href*="zalo.me/84903730372"]').forEach(a => {
       a.addEventListener('click', () => trackEvent('click-zalo', 'Click Zalo CTA'));
     });
     document.querySelectorAll('a[href^="mailto:hi@caoanhhung.com"]').forEach(a => {
       a.addEventListener('click', () => trackEvent('click-email', 'Click Email CTA'));
+    });
+    document.querySelectorAll('a[href*="linkedin.com/in/caoanhhung"]').forEach(a => {
+      a.addEventListener('click', () => trackEvent('click-linkedin', 'Click LinkedIn CTA'));
     });
 
     document.addEventListener('keydown', (e) => {
