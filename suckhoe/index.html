@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sức khoẻ và giấy tờ</title>
+
+  <!-- Màu thanh trạng thái trên mobile -->
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sức khoẻ" />
+
+  <!-- Icon thanh địa chỉ (Favicon) & Add to Home Screen -->
+  <link rel="icon" type="image/jpeg" href="/suckhoe/suckhoe_icon.jpg" />
+  <link rel="apple-touch-icon" href="/suckhoe/suckhoe_icon.jpg" />
+  <link rel="manifest" href="/suckhoe/manifest.json" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f4f7f6;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://hosocanhan.streamlit.app/?embed=true"
+    allow="camera; microphone; clipboard-read; clipboard-write"
+    title="Sức khoẻ và giấy tờ">
+  </iframe>
+</body>
+</html>
