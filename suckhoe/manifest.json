@@ -9,15 +9,15 @@
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "/suckhoe/suckhoe_icon.jpg",
+      "src": "/suckhoe/suckhoe_icon.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/suckhoe/suckhoe_icon.jpg",
+      "src": "/suckhoe/suckhoe_icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
